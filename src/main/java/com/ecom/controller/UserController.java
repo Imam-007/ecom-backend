@@ -1,21 +1,27 @@
 package com.ecom.controller;
 
 import com.ecom.entities.User;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import com.ecom.service.UserService;
+import lombok.RequiredArgsConstructor;
+import org.springframework.web.bind.annotation.*;
 
-import java.util.ArrayList;
 import java.util.List;
 
 @RestController
+@RequiredArgsConstructor
 @RequestMapping("/api")
 public class UserController {
 
-    private List<User> users = new ArrayList<>();
+    private final UserService userService;
 
     @GetMapping("/users")
     public List<User> getAllUsers() {
-        return users;
+        return userService.fetchAllUsers();
+    }
+
+    @PostMapping("/user")
+    public String addUser(@RequestBody User user) {
+        userService.addUser(user);
+        return "User added successfully";
     }
 }
