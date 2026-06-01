@@ -11,4 +11,6 @@ public interface UserService {
     public void addUser(User user);
 
     public Optional<User> fetchUserById(Long id);
+
+    public boolean updateUser(Long id, User user);
 }
