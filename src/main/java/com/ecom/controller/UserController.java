@@ -24,4 +24,9 @@ public class UserController {
         userService.addUser(user);
         return "User added successfully";
     }
+
+    @GetMapping("/user/{id}")
+    public User getUserById(@PathVariable Long id) {
+        return userService.fetchUserById(id);
+    }
 }

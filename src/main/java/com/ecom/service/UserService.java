@@ -8,4 +8,6 @@ public interface UserService {
     public List<User> fetchAllUsers();
 
     public void addUser(User user);
+
+    public User fetchUserById(Long id);
 }
